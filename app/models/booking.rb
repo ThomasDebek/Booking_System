@@ -23,7 +23,7 @@ class Booking < ApplicationRecord
     return if start_time.blank? || end_time.blank?
     errors.add(:base, "Max booking duration is 4 hours") if (end_time - start_time) > 4.hours
   end
-  
+
   def no_time_conflicts
     return if start_time.blank? || end_time.blank?
 
