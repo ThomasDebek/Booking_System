@@ -2,7 +2,6 @@ class Booking < ApplicationRecord
   belongs_to :room
   belongs_to :user
 
-
   enum status: { pending: 0, approved: 1, cancelled: 2 }
 
   validates :start_time, :end_time, presence: true

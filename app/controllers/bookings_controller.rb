@@ -1,9 +1,10 @@
 class BookingsController < ApplicationController
+  before_action :authenticate_user!
   before_action :set_booking, only: %i[ show edit update destroy ]
 
   # GET /bookings or /bookings.json
   def index
-    @bookings = Booking.all
+    @bookings = Booking.includes(:room, :user).order(start_time: :asc)
   end
 
   # GET /bookings/1 or /bookings/1.json
@@ -21,7 +22,7 @@ class BookingsController < ApplicationController
 
   # POST /bookings or /bookings.json
   def create
-    @booking = Booking.new(booking_params)
+    @booking = current_user.bookings.new(booking_params)
     @booking.user = current_user  # Devise user
     @booking.status = :pending
 
