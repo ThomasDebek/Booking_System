@@ -1,6 +1,6 @@
 class Booking < ApplicationRecord
   belongs_to :room
-  belongs_to :user
+  belongs_to :user   # <- poprawnie, bez nawiasów
 
   enum status: { pending: 0, approved: 1, cancelled: 2 }
 
@@ -8,8 +8,6 @@ class Booking < ApplicationRecord
   validate :end_after_start
   validate :max_duration
   validate :no_time_conflicts
-
-  scope :active, -> { where(status: [:pending, :approved]) }
 
   private
 
@@ -25,7 +23,10 @@ class Booking < ApplicationRecord
     conflict = room.bookings.active
                    .where.not(id: id)
                    .where("start_time < ? AND end_time > ?", end_time, start_time)
-
     errors.add(:base, "Room already booked") if conflict.exists?
+  end
+
+  def self.active
+    where(status: [:pending, :approved])
   end
 end

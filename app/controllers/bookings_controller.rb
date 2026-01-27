@@ -22,11 +22,13 @@ class BookingsController < ApplicationController
   # POST /bookings or /bookings.json
   def create
     @booking = Booking.new(booking_params)
-    @booking.user = current_user
+    @booking.user = current_user  # Devise user
+    @booking.status = :pending
 
     if @booking.save
       redirect_to @booking, notice: "Booking was successfully created."
     else
+      @rooms = Room.all
       render :new
     end
   end
@@ -56,12 +58,12 @@ class BookingsController < ApplicationController
 
   private
     # Use callbacks to share common setup or constraints between actions.
-    def set_booking
-      @booking = Booking.find(params.expect(:id))
-    end
+  def set_booking
+    @booking = Booking.find(params[:id])
+  end
 
     # Only allow a list of trusted parameters through.
-    def booking_params
-      params.expect(booking: [ :room_id, :user_id, :start_time, :end_time, :status ])
-    end
+  def booking_params
+    params.require(:booking).permit(:room_id, :start_time, :end_time, :status)
+  end
 end

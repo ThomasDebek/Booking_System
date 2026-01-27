@@ -23,6 +23,27 @@
   </head>
 
   <body>
+  <header>
+    <nav style="background-color:#333; padding:10px;">
+      <div style="display:flex; justify-content: space-between; align-items:center;">
+        <div>
+          <%= link_to "Booking System", root_path, style: "color:white; font-weight:bold; margin-right:15px;" %>
+          <%= link_to "Rooms", rooms_path, style: "color:white; margin-right:15px;" %>
+        </div>
+          <% if user_signed_in? %>
+            <span style="color:white; margin-right:10px;">Hello, <%= current_user.name %></span>
+            <%= link_to "Sign Out", destroy_user_session_path, method: :delete, style: "color:white;" %>
+          <% else %>
+            <%= link_to "Sign In", new_user_session_path, style: "color:white; margin-right:10px;" %>
+            <%= link_to "Sign Up", new_user_registration_path, style: "color:white;" %>
+          <% end %>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main style="padding:20px;">
     <%= yield %>
+  </main>
   </body>
 </html>
